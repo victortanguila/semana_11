@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Actualizar Producto</h2>
+
+<form method="POST" action="{{ url_for('update', id_producto=id_producto) }}" class="mt-3">
+    <div class="mb-3">
+        <label for="cantidad" class="form-label">Nueva Cantidad</label>
+        <input type="number" class="form-control" id="cantidad" name="cantidad" placeholder="Dejar vacío si no desea cambiar">
+    </div>
+    <div class="mb-3">
+        <label for="precio" class="form-label">Nuevo Precio</label>
+        <input type="number" step="0.01" class="form-control" id="precio" name="precio" placeholder="Dejar vacío si no desea cambiar">
+    </div>
+    <button type="submit" class="btn btn-warning">Actualizar</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
